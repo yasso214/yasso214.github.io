@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yasso's Wiimote Tester</title>
+  <title>Yasso's 3D Wiimote Tester</title>
   <link rel="icon" type="image/png" href="image_27b867.png" />
   <style>
     :root {
@@ -33,7 +33,7 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
     }
 
@@ -144,12 +144,12 @@
 
     .grid {
       display: grid;
-      grid-template-columns: 300px 1fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 20px;
       align-items: start;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 840px) {
       .grid {
         grid-template-columns: 1fr;
       }
@@ -163,193 +163,52 @@
       box-shadow: 0 10px 28px rgba(0, 120, 180, 0.08);
     }
 
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
     .card h2 {
       font-size: 1.05rem;
       font-weight: 700;
-      margin-bottom: 16px;
       color: #0f172a;
     }
 
-    /* Visual Wiimote */
-    .wiimote-wrap {
-      display: flex;
-      justify-content: center;
-      padding: 6px 0;
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--wii-blue-dark);
+      background: #e6f5fd;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
-    .wiimote {
-      width: 156px;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      border: 2px solid #cbd5e1;
-      border-radius: 26px 26px 22px 22px;
-      padding: 18px 16px 22px;
-      box-shadow: 0 14px 26px rgba(15, 23, 42, 0.14), inset 0 2px 4px #ffffff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
+    #viewport3d {
+      width: 100%;
+      height: 490px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #ffffff 0%, #e4f1fa 65%, #cfe4f5 100%);
+      border: 1px solid #d7e8f5;
       position: relative;
     }
 
-    .wm-btn {
-      background: #e2e8f0;
-      border: 1.5px solid #cbd5e1;
+    .viewport-hint {
+      position: absolute;
+      left: 14px;
+      bottom: 12px;
+      font-size: 0.78rem;
       color: #475569;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.08s ease, box-shadow 0.08s ease, color 0.08s ease, transform 0.08s ease;
-      user-select: none;
-    }
-
-    .wm-btn.active {
-      background: var(--wii-blue);
-      border-color: var(--wii-blue-dark);
-      color: #ffffff;
-      box-shadow: 0 0 14px var(--wii-glow);
-      transform: scale(0.95);
-    }
-
-    .wm-top-row {
-      width: 100%;
-      display: flex;
-      justify-content: flex-start;
-    }
-
-    .btn-power {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      font-size: 0.65rem;
-      color: #dc2626;
-    }
-
-    /* D-Pad */
-    .dpad {
-      display: grid;
-      grid-template-columns: repeat(3, 28px);
-      grid-template-rows: repeat(3, 28px);
-      gap: 2px;
-    }
-
-    .dpad .wm-btn {
-      border-radius: 6px;
-      font-size: 0.7rem;
-    }
-
-    .dpad-up { grid-column: 2; grid-row: 1; }
-    .dpad-left { grid-column: 1; grid-row: 2; }
-    .dpad-center {
-      grid-column: 2;
-      grid-row: 2;
-      background: #cbd5e1;
-      border-radius: 4px;
-    }
-    .dpad-right { grid-column: 3; grid-row: 2; }
-    .dpad-down { grid-column: 2; grid-row: 3; }
-
-    .btn-a {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      font-size: 1.15rem;
-      background: #f8fafc;
-    }
-
-    .btn-b-indicator {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-    }
-
-    .btn-b {
-      width: 72px;
-      height: 24px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(6px);
+      padding: 5px 10px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      pointer-events: none;
     }
 
-    .mid-row {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 4px;
-    }
-
-    .btn-small {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      font-size: 0.8rem;
-    }
-
-    .btn-home {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      font-size: 0.75rem;
-      color: var(--wii-blue-dark);
-    }
-
-    .speaker {
-      display: grid;
-      grid-template-columns: repeat(3, 6px);
-      gap: 5px;
-      padding: 4px 0;
-    }
-
-    .speaker span {
-      width: 6px;
-      height: 6px;
-      background: #94a3b8;
-      border-radius: 50%;
-    }
-
-    .num-btns {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .btn-num {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 0.85rem;
-    }
-
-    .leds {
-      display: flex;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .led {
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-      background: #cbd5e1;
-      border: 1px solid #94a3b8;
-      cursor: pointer;
-      transition: background 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .led.on {
-      background: var(--wii-blue);
-      border-color: var(--wii-blue-dark);
-      box-shadow: 0 0 10px var(--wii-glow);
-    }
-
-    .wm-label {
-      font-size: 0.9rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: #64748b;
-    }
-
-    /* Right column */
     .stack {
       display: flex;
       flex-direction: column;
@@ -360,7 +219,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .led-controls {
@@ -370,7 +229,7 @@
     }
 
     .led-btn {
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 10px;
       border: 1.5px solid #cbd5e1;
       background: #f8fafc;
@@ -385,7 +244,30 @@
       border-color: var(--wii-blue-dark);
     }
 
-    /* Accelerometer bars */
+    .button-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      transition: background 0.08s ease, color 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .chip.active {
+      background: var(--wii-blue);
+      color: #ffffff;
+      border-color: var(--wii-blue-dark);
+      box-shadow: 0 0 12px var(--wii-glow);
+    }
+
     .axis-list {
       display: flex;
       flex-direction: column;
@@ -422,13 +304,12 @@
       color: var(--muted);
     }
 
-    /* Log */
     .log-box {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 14px;
       padding: 12px 14px;
-      height: 150px;
+      height: 140px;
       overflow-y: auto;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.82rem;
@@ -436,6 +317,13 @@
       line-height: 1.55;
     }
   </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
 </head>
 <body>
   <div class="container">
@@ -443,8 +331,8 @@
       <div class="brand">
         <img src="image_27b867.png" alt="Wii Icon" />
         <div>
-          <h1>Wiimote Tester</h1>
-          <p>Real Wii Remote hardware test via WebHID</p>
+          <h1>3D Wiimote Tester</h1>
+          <p>GPU-rendered WebGL motion tracking via WebHID</p>
         </div>
       </div>
       <div class="header-actions">
@@ -457,62 +345,21 @@
     <div id="statusBanner" class="banner"></div>
 
     <div class="grid">
-      <!-- Visual Wiimote -->
       <section class="card">
-        <h2>Live Controller</h2>
-        <div class="wiimote-wrap">
-          <div class="wiimote">
-            <div class="wm-top-row">
-              <div class="wm-btn btn-power" data-btn="POWER" title="Power">⏻</div>
-            </div>
-
-            <div class="dpad">
-              <div class="wm-btn dpad-up" data-btn="UP">▲</div>
-              <div class="wm-btn dpad-left" data-btn="LEFT">◀</div>
-              <div class="dpad-center"></div>
-              <div class="wm-btn dpad-right" data-btn="RIGHT">▶</div>
-              <div class="wm-btn dpad-down" data-btn="DOWN">▼</div>
-            </div>
-
-            <div class="wm-btn btn-a" data-btn="A">A</div>
-
-            <div class="btn-b-indicator">
-              <div class="wm-btn btn-b" data-btn="B">B (Trigger)</div>
-            </div>
-
-            <div class="mid-row">
-              <div class="wm-btn btn-small" data-btn="MINUS">−</div>
-              <div class="wm-btn btn-home" data-btn="HOME">⌂</div>
-              <div class="wm-btn btn-small" data-btn="PLUS">+</div>
-            </div>
-
-            <div class="speaker" aria-hidden="true">
-              <span></span><span></span><span></span>
-              <span></span><span></span><span></span>
-              <span></span><span></span><span></span>
-            </div>
-
-            <div class="num-btns">
-              <div class="wm-btn btn-num" data-btn="ONE">1</div>
-              <div class="wm-btn btn-num" data-btn="TWO">2</div>
-            </div>
-
-            <div class="leds">
-              <div class="led on" id="led0" title="Player 1 LED"></div>
-              <div class="led" id="led1" title="Player 2 LED"></div>
-              <div class="led" id="led2" title="Player 3 LED"></div>
-              <div class="led" id="led3" title="Player 4 LED"></div>
-            </div>
-
-            <div class="wm-label">Wii</div>
-          </div>
+        <div class="card-header">
+          <h2>GPU 3D Wii Remote</h2>
+          <span class="badge" id="gpuBadge">WebGL Active</span>
+        </div>
+        <div id="viewport3d">
+          <div class="viewport-hint">Accelerometer tilts the 3D remote • Drag to orbit camera</div>
         </div>
       </section>
 
-      <!-- Hardware Controls & Telemetry -->
       <div class="stack">
         <section class="card">
-          <h2>Hardware LEDs &amp; Rumble</h2>
+          <div class="card-header">
+            <h2>Hardware LEDs &amp; Calibration</h2>
+          </div>
           <div class="controls-row">
             <div class="led-controls">
               <button class="led-btn on" data-led="0">P1</button>
@@ -521,6 +368,24 @@
               <button class="led-btn" data-led="3">P4</button>
             </div>
             <button id="rumbleBtn" class="btn btn-secondary">Rumble Test</button>
+            <button id="zeroBtn" class="btn btn-secondary">Zero Tilt</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Active Buttons</h2>
+          <div class="button-chips" id="buttonChips">
+            <span class="chip" data-btn="UP">▲ UP</span>
+            <span class="chip" data-btn="DOWN">▼ DOWN</span>
+            <span class="chip" data-btn="LEFT">◀ LEFT</span>
+            <span class="chip" data-btn="RIGHT">▶ RIGHT</span>
+            <span class="chip" data-btn="A">A</span>
+            <span class="chip" data-btn="B">B</span>
+            <span class="chip" data-btn="MINUS">−</span>
+            <span class="chip" data-btn="HOME">⌂ HOME</span>
+            <span class="chip" data-btn="PLUS">+</span>
+            <span class="chip" data-btn="ONE">1</span>
+            <span class="chip" data-btn="TWO">2</span>
           </div>
         </section>
 
@@ -555,22 +420,175 @@
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import * as THREE from 'three';
+
     const connectBtn = document.getElementById('connectBtn');
     const disconnectBtn = document.getElementById('disconnectBtn');
     const statusBanner = document.getElementById('statusBanner');
     const rumbleBtn = document.getElementById('rumbleBtn');
+    const zeroBtn = document.getElementById('zeroBtn');
     const logBox = document.getElementById('logBox');
+    const viewport = document.getElementById('viewport3d');
 
-    const btnEls = {};
-    document.querySelectorAll('[data-btn]').forEach(el => {
-      btnEls[el.dataset.btn] = el;
+    const chipEls = {};
+    document.querySelectorAll('#buttonChips [data-btn]').forEach(el => {
+      chipEls[el.dataset.btn] = el;
     });
 
+    // --- Three.js GPU Scene ---
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, viewport.clientWidth / viewport.clientHeight, 0.1, 100);
+    camera.position.set(0, 1.3, 6.4);
+    camera.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(viewport.clientWidth, viewport.clientHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    viewport.appendChild(renderer.domElement);
+
+    const ambientLight = new THREE.HemisphereLight(0xffffff, 0x94b8d6, 1.15);
+    scene.add(ambientLight);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    keyLight.position.set(4, 7, 5);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.7);
+    rimLight.position.set(-5, -2, -4);
+    scene.add(rimLight);
+
+    // Subtle ground shadow plane
+    const shadowPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(10, 10),
+      new THREE.ShadowMaterial({ opacity: 0.14 })
+    );
+    shadowPlane.rotation.x = -Math.PI / 2;
+    shadowPlane.position.y = -2.4;
+    shadowPlane.receiveShadow = true;
+    scene.add(shadowPlane);
+
+    // Build 3D Wiimote assembly
+    const wiimoteGroup = new THREE.Group();
+    scene.add(wiimoteGroup);
+
+    const shellMat = new THREE.MeshStandardMaterial({
+      color: 0xf8fafc,
+      roughness: 0.25,
+      metalness: 0.04
+    });
+
+    const bodyMesh = new THREE.Mesh(new THREE.BoxGeometry(1.18, 3.85, 0.68), shellMat);
+    bodyMesh.castShadow = true;
+    bodyMesh.receiveShadow = true;
+    wiimoteGroup.add(bodyMesh);
+
+    const capGeo = new THREE.CylinderGeometry(0.34, 0.34, 1.18, 24);
+    capGeo.rotateZ(Math.PI / 2);
+    const topCap = new THREE.Mesh(capGeo, shellMat);
+    topCap.position.set(0, 1.92, 0);
+    topCap.castShadow = true;
+    wiimoteGroup.add(topCap);
+
+    const bottomCap = new THREE.Mesh(capGeo, shellMat);
+    bottomCap.position.set(0, -1.92, 0);
+    bottomCap.castShadow = true;
+    wiimoteGroup.add(bottomCap);
+
+    // Helper for 3D buttons with emissive highlight
+    const buttonMeshes = {};
+    function makeButton(name, geo, pos, color = 0xcbd5e1, rot = [0, 0, 0]) {
+      const mat = new THREE.MeshStandardMaterial({
+        color,
+        roughness: 0.45,
+        emissive: new THREE.Color(0x00a8e8),
+        emissiveIntensity: 0
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(...pos);
+      mesh.rotation.set(...rot);
+      wiimoteGroup.add(mesh);
+      buttonMeshes[name] = mesh;
+      return mesh;
+    }
+
+    // D-Pad
+    makeButton('UP',    new THREE.BoxGeometry(0.22, 0.26, 0.12), [0, 1.38, 0.36]);
+    makeButton('DOWN',  new THREE.BoxGeometry(0.22, 0.26, 0.12), [0, 0.94, 0.36]);
+    makeButton('LEFT',  new THREE.BoxGeometry(0.26, 0.22, 0.12), [-0.24, 1.16, 0.36]);
+    makeButton('RIGHT', new THREE.BoxGeometry(0.26, 0.22, 0.12), [0.24, 1.16, 0.36]);
+
+    // A button
+    makeButton('A', new THREE.CylinderGeometry(0.27, 0.27, 0.12, 24), [0, 0.45, 0.36], 0xe2e8f0, [Math.PI / 2, 0, 0]);
+
+    // B trigger on back
+    makeButton('B', new THREE.BoxGeometry(0.45, 1.1, 0.1), [0, 0.55, -0.36], 0x94a3b8);
+
+    // Minus, Home, Plus
+    makeButton('MINUS', new THREE.CylinderGeometry(0.11, 0.11, 0.09, 18), [-0.34, -0.1, 0.36], 0x94a3b8, [Math.PI / 2, 0, 0]);
+    makeButton('HOME',  new THREE.CylinderGeometry(0.13, 0.13, 0.09, 18), [0, -0.1, 0.36], 0x38bdf8, [Math.PI / 2, 0, 0]);
+    makeButton('PLUS',  new THREE.CylinderGeometry(0.11, 0.11, 0.09, 18), [0.34, -0.1, 0.36], 0x94a3b8, [Math.PI / 2, 0, 0]);
+
+    // 1 and 2
+    makeButton('ONE', new THREE.CylinderGeometry(0.14, 0.14, 0.09, 20), [0, -1.05, 0.36], 0x94a3b8, [Math.PI / 2, 0, 0]);
+    makeButton('TWO', new THREE.CylinderGeometry(0.14, 0.14, 0.09, 20), [0, -1.48, 0.36], 0x94a3b8, [Math.PI / 2, 0, 0]);
+
+    // 3D Player LEDs
+    const ledMeshes = [];
+    for (let i = 0; i < 4; i++) {
+      const mat = new THREE.MeshStandardMaterial({
+        color: 0x00a8e8,
+        emissive: new THREE.Color(0x00a8e8),
+        emissiveIntensity: i === 0 ? 1.8 : 0.0,
+        roughness: 0.2
+      });
+      const led = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.07, 0.06), mat);
+      led.position.set(-0.27 + i * 0.18, -1.86, 0.35);
+      wiimoteGroup.add(led);
+      ledMeshes.push(led);
+    }
+
+    // Orbit drag support on the 3D viewport
+    let isDragging = false;
+    let prevPointer = { x: 0, y: 0 };
+    let cameraYaw = 0;
+    let cameraPitch = 0.22;
+
+    renderer.domElement.addEventListener('pointerdown', e => {
+      isDragging = true;
+      prevPointer = { x: e.clientX, y: e.clientY };
+    });
+    window.addEventListener('pointerup', () => { isDragging = false; });
+    window.addEventListener('pointermove', e => {
+      if (!isDragging) return;
+      const dx = e.clientX - prevPointer.x;
+      const dy = e.clientY - prevPointer.y;
+      prevPointer = { x: e.clientX, y: e.clientY };
+      cameraYaw -= dx * 0.008;
+      cameraPitch = Math.max(-1.1, Math.min(1.1, cameraPitch + dy * 0.008));
+    });
+
+    window.addEventListener('resize', () => {
+      const w = viewport.clientWidth;
+      const h = viewport.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+
+    // --- WebHID Wiimote State ---
     let device = null;
-    let ledMask = 0x10; // P1 on by default
+    let ledMask = 0x10;
     let rumbleOn = false;
     let prevButtons = {};
+    let targetEuler = new THREE.Euler(0, 0, 0, 'YXZ');
+    let accelOffset = { x: 0, y: 0, z: 0 };
+    let latestAccel = { x: 128, y: 128, z: 128 };
 
     function showBanner(msg, type = 'warn') {
       statusBanner.textContent = msg;
@@ -582,9 +600,7 @@
       const time = new Date().toLocaleTimeString();
       line.textContent = `[${time}] ${msg}`;
       logBox.prepend(line);
-      while (logBox.children.length > 40) {
-        logBox.removeChild(logBox.lastChild);
-      }
+      while (logBox.children.length > 40) logBox.removeChild(logBox.lastChild);
     }
 
     if (!('hid' in navigator)) {
@@ -595,8 +611,8 @@
     function updateLedUI() {
       for (let i = 0; i < 4; i++) {
         const isOn = Boolean(ledMask & (0x10 << i));
-        document.getElementById(`led${i}`).classList.toggle('on', isOn);
         document.querySelector(`.led-btn[data-led="${i}"]`).classList.toggle('on', isOn);
+        ledMeshes[i].material.emissiveIntensity = isOn ? 2.0 : 0.0;
       }
     }
 
@@ -608,18 +624,17 @@
 
     async function setReportMode0x31() {
       if (!device || !device.opened) return;
-      // Continuous reporting off, mode 0x31 (Core Buttons + Accelerometer)
       await device.sendReport(0x12, new Uint8Array([0x00, 0x31]));
     }
 
     function setButtonState(name, pressed) {
-      const el = btnEls[name];
-      if (el) el.classList.toggle('active', pressed);
-      if (pressed && !prevButtons[name]) {
-        log(`Pressed: ${name}`);
-      } else if (!pressed && prevButtons[name]) {
-        log(`Released: ${name}`);
+      if (chipEls[name]) chipEls[name].classList.toggle('active', pressed);
+      if (buttonMeshes[name]) {
+        buttonMeshes[name].material.emissiveIntensity = pressed ? 1.6 : 0.0;
+        buttonMeshes[name].scale.z = pressed ? 0.65 : 1.0;
       }
+      if (pressed && !prevButtons[name]) log(`Pressed: ${name}`);
+      else if (!pressed && prevButtons[name]) log(`Released: ${name}`);
       prevButtons[name] = pressed;
     }
 
@@ -630,14 +645,12 @@
       const b0 = data.getUint8(0);
       const b1 = data.getUint8(1);
 
-      // Byte 0 bitmask
       setButtonState('LEFT',  Boolean(b0 & 0x01));
       setButtonState('RIGHT', Boolean(b0 & 0x02));
       setButtonState('DOWN',  Boolean(b0 & 0x04));
       setButtonState('UP',    Boolean(b0 & 0x08));
       setButtonState('PLUS',  Boolean(b0 & 0x10));
 
-      // Byte 1 bitmask
       setButtonState('TWO',   Boolean(b1 & 0x01));
       setButtonState('ONE',   Boolean(b1 & 0x02));
       setButtonState('B',     Boolean(b1 & 0x04));
@@ -645,28 +658,44 @@
       setButtonState('MINUS', Boolean(b1 & 0x10));
       setButtonState('HOME',  Boolean(b1 & 0x80));
 
-      // Accelerometer (report 0x31 includes 3 bytes at index 2, 3, 4)
       if ((reportId === 0x31 || reportId === 0x33 || reportId === 0x35) && data.byteLength >= 5) {
         const ax = data.getUint8(2);
         const ay = data.getUint8(3);
         const az = data.getUint8(4);
+        latestAccel = { x: ax, y: ay, z: az };
 
         document.getElementById('valX').textContent = ax;
         document.getElementById('valY').textContent = ay;
         document.getElementById('valZ').textContent = az;
-
         document.getElementById('barX').style.width = `${(ax / 255) * 100}%`;
         document.getElementById('barY').style.width = `${(ay / 255) * 100}%`;
         document.getElementById('barZ').style.width = `${(az / 255) * 100}%`;
+
+        const nx = ((ax - 128) - accelOffset.x) / 28;
+        const ny = ((ay - 128) - accelOffset.y) / 28;
+        const nz = ((az - 154) - accelOffset.z) / 28;
+
+        // Smoothly map accelerometer gravity vector onto 3D pitch & roll
+        targetEuler.z = Math.max(-1.3, Math.min(1.3, -nx * 0.9));
+        targetEuler.x = Math.max(-1.3, Math.min(1.3, ny * 0.9 + (nz - 1) * 0.25));
       }
     }
+
+    zeroBtn.addEventListener('click', () => {
+      accelOffset = {
+        x: latestAccel.x - 128,
+        y: latestAccel.y - 128,
+        z: latestAccel.z - 154
+      };
+      log('3D tilt zeroed to current pose.');
+    });
 
     connectBtn.addEventListener('click', async () => {
       try {
         const devices = await navigator.hid.requestDevice({
           filters: [
-            { vendorId: 0x057e, productId: 0x0306 }, // Standard Wiimote
-            { vendorId: 0x057e, productId: 0x0330 }  // Wiimote Plus
+            { vendorId: 0x057e, productId: 0x0306 },
+            { vendorId: 0x057e, productId: 0x0330 }
           ]
         });
         if (!devices.length) return;
@@ -678,7 +707,7 @@
         await setReportMode0x31();
         await sendLedReport();
 
-        showBanner(`Connected to ${device.productName || 'Nintendo Wii Remote'}! Press any button or tilt the controller.`, 'connected');
+        showBanner(`Connected to ${device.productName || 'Nintendo Wii Remote'}! Tilt it to move the 3D controller.`, 'connected');
         connectBtn.style.display = 'none';
         disconnectBtn.style.display = 'inline-flex';
         log(`Connected: ${device.productName || 'Wii Remote'}`);
@@ -695,16 +724,17 @@
         device = null;
       }
       prevButtons = {};
-      Object.values(btnEls).forEach(el => el.classList.remove('active'));
+      Object.keys(chipEls).forEach(k => setButtonState(k, false));
+      targetEuler.set(0, 0, 0);
       connectBtn.style.display = 'inline-flex';
       disconnectBtn.style.display = 'none';
       showBanner('Wiimote disconnected.');
       log('Disconnected.');
     });
 
-    document.querySelectorAll('.led-btn, .led').forEach((el, idx) => {
-      el.addEventListener('click', async () => {
-        const bitIndex = el.dataset.led !== undefined ? Number(el.dataset.led) : Number(el.id.replace('led', ''));
+    document.querySelectorAll('.led-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const bitIndex = Number(btn.dataset.led);
         ledMask ^= (0x10 << bitIndex);
         updateLedUI();
         await sendLedReport();
@@ -727,6 +757,34 @@
         log('Rumble OFF');
       }, 350);
     });
+
+    // Render loop
+    const radius = 6.4;
+    function animate() {
+      requestAnimationFrame(animate);
+
+      // Orbit camera position
+      camera.position.x = Math.sin(cameraYaw) * Math.cos(cameraPitch) * radius;
+      camera.position.y = Math.sin(cameraPitch) * radius;
+      camera.position.z = Math.cos(cameraYaw) * Math.cos(cameraPitch) * radius;
+      camera.lookAt(0, 0, 0);
+
+      // Smoothly interpolate 3D Wiimote rotation
+      wiimoteGroup.rotation.x += (targetEuler.x - wiimoteGroup.rotation.x) * 0.16;
+      wiimoteGroup.rotation.z += (targetEuler.z - wiimoteGroup.rotation.z) * 0.16;
+
+      // Subtle vibration offset during rumble test
+      if (rumbleOn) {
+        wiimoteGroup.position.x = (Math.random() - 0.5) * 0.08;
+        wiimoteGroup.position.y = (Math.random() - 0.5) * 0.08;
+      } else {
+        wiimoteGroup.position.x *= 0.8;
+        wiimoteGroup.position.y *= 0.8;
+      }
+
+      renderer.render(scene, camera);
+    }
+    animate();
   </script>
 </body>
 </html>
