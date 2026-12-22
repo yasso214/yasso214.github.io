@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yasso's Wii - Visual Wiimote Tester</title>
+  <!-- Page icon / favicon -->
+  <link rel="icon" type="image/png" href="image_27b867.png">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Rounded Wii-inspired Sans-Serif -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wii-cyan: #00a8e8;
+      --wii-cyan-glow: rgba(0, 168, 232, 0.55);
+      --wii-bg-top: #f7fbfe;
+      --wii-bg-bottom: #e3f0f8;
+      --wii-shell: #fdfdfd;
+      --wii-shell-edge: #d8dee6;
+      --wii-text: #475569;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.55) 0px,
+          rgba(255, 255, 255, 0.55) 2px,
+          transparent 2px,
+          transparent 6px
+        ),
+        linear-gradient(180deg, var(--wii-bg-top) 0%, #eef6fc 55%, var(--wii-bg-bottom) 100%);
+      color: var(--wii-text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Classic glossy Wii Channel card */
+    .wii-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(242,248,253,0.92) 100%);
+      border: 2px solid #d7e5f0;
+      border-radius: 28px;
+      box-shadow:
+        0 10px 28px rgba(15, 76, 117, 0.08),
+        inset 0 2px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .wii-pill-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #ebf3f9 100%);
+      border: 2px solid #c9dae8;
+      border-radius: 9999px;
+      box-shadow:
+        0 4px 10px rgba(0, 115, 168, 0.12),
+        inset 0 2px 0 #ffffff;
+      transition: all 0.16s ease;
+    }
+
+    .wii-pill-btn:hover {
+      border-color: var(--wii-cyan);
+      box-shadow: 0 0 0 3px rgba(0, 168, 232, 0.18), 0 6px 14px rgba(0, 168, 232, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .wii-pill-btn:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    /* Wiimote realistic glossy white body */
+    .wiimote-shell {
+      width: 176px;
+      background: linear-gradient(90deg, #e7edf2 0%, #ffffff 18%, #ffffff 80%, #dbe3ea 100%);
+      border: 2px solid #cfd8e3;
+      border-radius: 36px 36px 40px 40px;
+      box-shadow:
+        0 20px 35px rgba(15, 58, 92, 0.18),
+        inset 0 3px 6px rgba(255, 255, 255, 0.95),
+        inset -4px -8px 14px rgba(148, 163, 184, 0.2);
+      position: relative;
+      padding: 20px 18px 22px;
+      user-select: none;
+      touch-action: manipulation;
+    }
+
+    .wiimote-ir-window {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 10px;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      border-radius: 6px 6px 2px 2px;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.2);
+    }
+
+    /* Interactive Wiimote buttons */
+    .wm-btn {
+      transition: transform 0.08s ease, box-shadow 0.1s ease, background 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wm-round-btn {
+      background: linear-gradient(180deg, #ffffff 0%, #dde5ed 100%);
+      border: 1.5px solid #b8c4d1;
+      box-shadow: 0 3px 5px rgba(15, 23, 42, 0.14), inset 0 1px 2px rgba(255,255,255,0.95);
+      color: #64748b;
+    }
+
+    .wm-btn.active,
+    .wm-btn:active {
+      background: linear-gradient(180deg, #38c5ff 0%, #00a8e8 100%) !important;
+      border-color: #0284c7 !important;
+      color: #ffffff !important;
+      box-shadow:
+        0 0 14px var(--wii-cyan-glow),
+        0 0 4px #38bdf8,
+        inset 0 2px 4px rgba(255,255,255,0.5) !important;
+      transform: scale(0.94);
+    }
+
+    .wm-btn.active svg,
+    .wm-btn:active svg {
+      fill: #ffffff !important;
+      stroke: #ffffff !important;
+    }
+
+    /* D-Pad styling */
+    .dpad-container {
+      width: 82px;
+      height: 82px;
+      position: relative;
+      margin: 0 auto;
+    }
+
+    .dpad-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 26px;
+      height: 26px;
+      transform: translate(-50%, -50%);
+      background: #e9eff5;
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .dpad-arm {
+      position: absolute;
+      background: linear-gradient(180deg, #f8fafc 0%, #dce4ec 100%);
+      border: 1.5px solid #b8c4d1;
+      box-shadow: 0 2px 4px rgba(15,23,42,0.12);
+      color: #94a3b8;
+      font-size: 10px;
+    }
+
+    .dpad-up {
+      top: 0;
+      left: 27px;
+      width: 28px;
+      height: 30px;
+      border-radius: 7px 7px 0 0;
+      border-bottom: none;
+    }
+
+    .dpad-down {
+      bottom: 0;
+      left: 27px;
+      width: 28px;
+      height: 30px;
+      border-radius: 0 0 7px 7px;
+      border-top: none;
+    }
+
+    .dpad-left {
+      left: 0;
+      top: 27px;
+      width: 30px;
+      height: 28px;
+      border-radius: 7px 0 0 7px;
+      border-right: none;
+    }
+
+    .dpad-right {
+      right: 0;
+      top: 27px;
+      width: 30px;
+      height: 28px;
+      border-radius: 0 7px 7px 0;
+      border-left: none;
+    }
+
+    /* Speaker Grille */
+    .speaker-hole {
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: #64748b;
+      box-shadow: inset 0 1px 1px rgba(0,0,0,0.45);
+    }
+
+    /* Player LEDs */
+    .player-led {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: #cbd5e1;
+      border: 1px solid #94a3b8;
+      transition: all 0.2s ease;
+    }
+
+    .player-led.lit {
+      background: #00d2ff;
+      border-color: #0095d9;
+      box-shadow: 0 0 10px #00c3ff, 0 0 18px rgba(0, 195, 255, 0.75);
+    }
+
+    /* Rumble shake animation */
+    @keyframes wiiRumble {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-4px, 2px) rotate(-1.6deg); }
+      30% { transform: translate(4px, -2px) rotate(1.6deg); }
+      45% { transform: translate(-3px, -2px) rotate(-1.2deg); }
+      60% { transform: translate(3px, 2px) rotate(1.2deg); }
+      75% { transform: translate(-2px, 1px) rotate(-0.8deg); }
+      90% { transform: translate(2px, -1px) rotate(0.8deg); }
+      100% { transform: translate(0, 0) rotate(0deg); }
+    }
+
+    .rumbling {
+      animation: wiiRumble 0.14s linear infinite;
+    }
+
+    /* IR Sensor Bar Pad */
+    .ir-pad {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(0, 168, 232, 0.08) 0%, transparent 65%),
+        linear-gradient(rgba(0, 168, 232, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 168, 232, 0.08) 1px, transparent 1px),
+        #f3f9fd;
+      background-size: 100% 100%, 24px 24px, 24px 24px, 100% 100%;
+      cursor: none;
+    }
+
+    .wii-cursor {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      transform: translate(-10px, -6px);
+      filter: drop-shadow(0 4px 6px rgba(0, 120, 180, 0.35));
+      transition: transform 0.04s linear;
+    }
+
+    /* Scrollbar for input log */
+    .log-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .log-scroll::-webkit-scrollbar-track {
+      background: #e9f2f9;
+      border-radius: 9999px;
+    }
+    .log-scroll::-webkit-scrollbar-thumb {
+      background: #b5d3e8;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="p-4 sm:p-6 md:p-8 flex flex-col items-center">
+
+  <!-- Header -->
+  <header class="w-full max-w-6xl wii-card px-5 py-4 mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-3.5 text-center sm:text-left">
+      <img
+        src="image_27b867.png"
+        alt="Wii Icon"
+        onerror="this.src='https://placehold.co/48x48/00a8e8/ffffff?text=Wii'"
+        class="w-11 h-11 rounded-2xl bg-white p-1.5 border border-sky-200 shadow-sm object-contain"
+      >
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-700 leading-none">
+          this is <span class="text-[#00a8e8]">yasso's wii</span>
+        </h1>
+        <p class="text-xs sm:text-sm font-semibold text-slate-400 mt-1">
+          Visual Wiimote Tester &bull; Click, Keyboard &amp; Gamepad API
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-2.5">
+      <!-- WebHID Real Wiimote Connect Button -->
+      <button id="webhidConnectBtn" class="wii-pill-btn px-4 py-2 text-xs sm:text-sm font-extrabold text-white !bg-[#00a8e8] !border-[#008ec5] hover:!bg-[#0097d1] flex items-center gap-2">
+        <span>🎮</span>
+        <span id="webhidBtnText">Connect Real Wiimote (WebHID)</span>
+      </button>
+
+      <!-- WebHID / Gamepad Connection Badge -->
+      <div id="gamepadBadge" class="px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-2 bg-slate-100 text-slate-500 border border-slate-200 transition-all">
+        <span id="gamepadDot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+        <span id="gamepadText">No Controller</span>
+      </div>
+
+      <!-- Sound Mute Toggle -->
+      <button id="soundToggle" class="wii-pill-btn px-4 py-2 text-xs sm:text-sm font-bold text-slate-600 flex items-center gap-2">
+        <span id="soundIcon">🔊</span>
+        <span id="soundLabel">Sound On</span>
+      </button>
+
+      <!-- Rumble Button -->
+      <button id="rumbleBtn" class="wii-pill-btn px-4 py-2 text-xs sm:text-sm font-bold text-[#0086bc] flex items-center gap-1.5">
+        <span>📳</span>
+        <span>Rumble Test</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- WebHID Status / Notice Banner (shown for fallback or connection tips) -->
+  <div id="webhidBanner" class="hidden w-full max-w-6xl mb-5 wii-card px-5 py-3 flex items-center justify-between gap-3 border-sky-300 bg-sky-50/90 text-xs sm:text-sm font-bold text-slate-600">
+    <div class="flex items-center gap-2.5">
+      <span id="webhidBannerIcon" class="text-base">ℹ️</span>
+      <span id="webhidBannerText"></span>
+    </div>
+    <button id="dismissBannerBtn" class="text-slate-400 hover:text-slate-600 font-extrabold px-2 py-0.5 rounded-lg">&times;</button>
+  </div>
+
+  <!-- Main Workspace Grid -->
+  <main class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- Left Panel: Spinning Wii Showcase & Controls -->
+    <section class="lg:col-span-4 flex flex-col gap-5">
+      <!-- Showcase GIF Card -->
+      <div class="wii-card p-5 flex flex-col items-center text-center">
+        <div class="w-full flex items-center justify-between mb-3">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#00a8e8] bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
+            Console Showcase
+          </span>
+          <span class="text-xs font-bold text-slate-400">RVL-001</span>
+        </div>
+        <div class="w-full bg-white rounded-2xl border border-slate-200/80 p-3 flex items-center justify-center shadow-inner">
+          <img
+            src="https://i.pinimg.com/originals/d8/f8/56/d8f85644990a594d38573068900d02b0.gif"
+            alt="3D Nintendo Wii with Wii Remote and Nunchuk"
+            onerror="this.src='https://placehold.co/260x220/eef6fc/00a8e8?text=Yasso%27s+Wii'"
+            class="max-h-52 w-auto object-contain rounded-xl"
+          >
+        </div>
+      </div>
+
+      <!-- Player LED Selector -->
+      <div class="wii-card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-extrabold text-slate-600 uppercase tracking-wide">Player LED Selector</h2>
+          <span id="playerLabel" class="text-xs font-bold text-[#00a8e8]">Player 1</span>
+        </div>
+        <div class="grid grid-cols-4 gap-2">
+          <button data-player="1" class="player-select-btn wii-pill-btn py-2 text-sm font-extrabold text-white !bg-[#00a8e8] !border-[#0090c8]">P1</button>
+          <button data-player="2" class="player-select-btn wii-pill-btn py-2 text-sm font-extrabold text-slate-600">P2</button>
+          <button data-player="3" class="player-select-btn wii-pill-btn py-2 text-sm font-extrabold text-slate-600">P3</button>
+          <button data-player="4" class="player-select-btn wii-pill-btn py-2 text-sm font-extrabold text-slate-600">P4</button>
+        </div>
+      </div>
+
+      <!-- Keyboard Mapping Legend -->
+      <div class="wii-card p-5">
+        <h2 class="text-sm font-extrabold text-slate-600 uppercase tracking-wide mb-3">Keyboard Mapping</h2>
+        <div class="grid grid-cols-2 gap-2 text-xs font-bold text-slate-500">
+          <div class="bg-white/80 rounded-xl px-2.5 py-1.5 border border-slate-200 flex justify-between">
+            <span>D-Pad</span><span class="text-[#00a8e8]">Arrows</span>
+          </div>
+          <div class="bg-white/80 rounded-xl px-2.5 py-1.5 border border-slate-200 flex justify-between">
+            <span>A Btn</span><span class="text-[#00a8e8]">A / Space</span>
+          </div>
+          <div class="bg-white/80 rounded-xl px-2.5 py-1.5 border border-slate-200 flex justify-between">
+            <span>B Trig</span><span class="text-[#00a8e8]">B / Shift</span>
+          </div>
+          <div class="bg-white/80 rounded-xl px-2.5 py-1.5 border border-slate-200 flex justify-between">
+            <span>Power</span><span class="text-[#00a8e8]">P</span>
+          </div>
+          <div class="bg-white/80 rounded-xl px-2.5 py-1.5 border border-slate-200 flex justify-between">
+            <span>Minus / Plus</span><span class="text-[#00a8e8]">- / +</span>
+          </div>
+          <div class="bg-white/80 rounded-xl px-2.5 py-1.5 border border-slate-200 flex justify-between">
+            <span>Home</span><span class="text-[#00a8e8]">H</span>
+          </div>
+          <div class="bg-white/80 rounded-xl px-2.5 py-1.5 border border-slate-200 flex justify-between">
+            <span>1 Btn</span><span class="text-[#00a8e8]">1</span>
+          </div>
+          <div class="bg-white/80 rounded-xl px-2.5 py-1.5 border border-slate-200 flex justify-between">
+            <span>2 Btn</span><span class="text-[#00a8e8]">2</span>
+          </div>
+        </div>
+        <p class="mt-3 text-[11px] font-semibold text-slate-400 leading-relaxed">
+          Tip: Pair your real Wiimote via Bluetooth first (press <strong class="text-slate-500">1+2</strong> or <strong class="text-slate-500">SYNC</strong>), then click <strong class="text-[#00a8e8]">Connect Real Wiimote</strong> in Chrome or Edge.
+        </p>
+      </div>
+    </section>
+
+    <!-- Center Panel: Visual Interactive Wiimote -->
+    <section class="lg:col-span-4 wii-card p-6 flex flex-col items-center justify-center relative">
+      <div class="w-full flex items-center justify-between mb-4">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Front Shell</span>
+        <!-- Back B Trigger Indicator / Toggle -->
+        <button id="btn-B" data-btn="B" class="wm-btn wii-pill-btn px-4 py-1.5 text-xs font-extrabold text-slate-600 flex items-center gap-1.5" title="Back B Trigger (Key: B or Shift)">
+          <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span>B Trigger (Back)</span>
+        </button>
+      </div>
+
+      <!-- The Visual Wiimote -->
+      <div id="wiimoteBody" class="wiimote-shell flex flex-col items-center gap-4 my-2">
+        <div class="wiimote-ir-window"></div>
+
+        <!-- Power Button Row -->
+        <div class="w-full flex items-center justify-start pl-1 pt-1">
+          <div class="flex flex-col items-center gap-1">
+            <button id="btn-POWER" data-btn="POWER" class="wm-btn wm-round-btn w-7 h-7 rounded-full" title="Power (Key: P)">
+              <svg class="w-3.5 h-3.5 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                <path d="M12 3v8"></path>
+                <path d="M7.05 6.05a7 7 0 1 0 9.9 0"></path>
+              </svg>
+            </button>
+            <span class="text-[8px] font-extrabold tracking-widest text-slate-400">POWER</span>
+          </div>
+        </div>
+
+        <!-- D-Pad -->
+        <div class="dpad-container">
+          <button id="btn-UP" data-btn="UP" class="wm-btn dpad-arm dpad-up" title="Up (Arrow Up)">▲</button>
+          <button id="btn-LEFT" data-btn="LEFT" class="wm-btn dpad-arm dpad-left" title="Left (Arrow Left)">◀</button>
+          <button id="btn-RIGHT" data-btn="RIGHT" class="wm-btn dpad-arm dpad-right" title="Right (Arrow Right)">▶</button>
+          <button id="btn-DOWN" data-btn="DOWN" class="wm-btn dpad-arm dpad-down" title="Down (Arrow Down)">▼</button>
+          <div class="dpad-center"></div>
+        </div>
+
+        <!-- A Button -->
+        <button id="btn-A" data-btn="A" class="wm-btn wm-round-btn w-16 h-16 rounded-full text-2xl font-extrabold my-1" title="A Button (Key: A / Space / Enter)">
+          A
+        </button>
+
+        <!-- Minus / Home / Plus Row -->
+        <div class="w-full flex items-center justify-between px-1 my-1">
+          <button id="btn-MINUS" data-btn="MINUS" class="wm-btn wm-round-btn w-8 h-8 rounded-full text-lg font-extrabold leading-none" title="Minus (Key: -)">
+            &minus;
+          </button>
+
+          <div class="flex flex-col items-center gap-0.5">
+            <button id="btn-HOME" data-btn="HOME" class="wm-btn wm-round-btn w-9 h-9 rounded-full border-[#7dd3fc]" title="Home (Key: H)">
+              <svg class="w-4 h-4 text-[#00a8e8]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/>
+              </svg>
+            </button>
+            <span class="text-[7px] font-extrabold tracking-widest text-slate-400">HOME</span>
+          </div>
+
+          <button id="btn-PLUS" data-btn="PLUS" class="wm-btn wm-round-btn w-8 h-8 rounded-full text-lg font-extrabold leading-none" title="Plus (Key: + / =)">
+            +
+          </button>
+        </div>
+
+        <!-- Speaker Grille -->
+        <div class="grid grid-cols-3 gap-x-2.5 gap-y-2 py-2 opacity-80">
+          <span class="speaker-hole"></span><span class="speaker-hole"></span><span class="speaker-hole"></span>
+          <span class="speaker-hole"></span><span class="speaker-hole"></span><span class="speaker-hole"></span>
+          <span class="speaker-hole"></span><span class="speaker-hole"></span><span class="speaker-hole"></span>
+          <span class="speaker-hole"></span><span class="speaker-hole"></span><span class="speaker-hole"></span>
+          <span class="speaker-hole"></span><span class="speaker-hole"></span><span class="speaker-hole"></span>
+        </div>
+
+        <!-- 1 and 2 Buttons -->
+        <div class="flex flex-col items-center gap-3.5 mt-1">
+          <button id="btn-ONE" data-btn="1" class="wm-btn wm-round-btn w-10 h-10 rounded-full text-base font-extrabold" title="1 Button (Key: 1)">1</button>
+          <button id="btn-TWO" data-btn="2" class="wm-btn wm-round-btn w-10 h-10 rounded-full text-base font-extrabold" title="2 Button (Key: 2)">2</button>
+        </div>
+
+        <!-- Player LEDs -->
+        <div class="w-full pt-3 mt-1 flex flex-col items-center gap-2">
+          <div class="flex items-center justify-center gap-4">
+            <div class="flex flex-col items-center gap-1">
+              <div id="led-1" class="player-led lit"></div>
+              <span class="text-[7px] font-bold text-slate-400">1</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <div id="led-2" class="player-led"></div>
+              <span class="text-[7px] font-bold text-slate-400">2</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <div id="led-3" class="player-led"></div>
+              <span class="text-[7px] font-bold text-slate-400">3</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <div id="led-4" class="player-led"></div>
+              <span class="text-[7px] font-bold text-slate-400">4</span>
+            </div>
+          </div>
+          <span class="text-sm font-black tracking-tight text-slate-400/90 mt-0.5">Wii</span>
+        </div>
+      </div>
+
+      <p class="text-[11px] font-bold text-slate-400 mt-3 text-center">
+        Active Input: <span id="activeInputLabel" class="text-[#00a8e8]">None</span>
+      </p>
+    </section>
+
+    <!-- Right Panel: IR Pointer Pad, Tilt Readout & Live Log -->
+    <section class="lg:col-span-4 flex flex-col gap-5">
+
+      <!-- IR Pointer / Sensor Bar Test Pad -->
+      <div class="wii-card p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-extrabold text-slate-600 uppercase tracking-wide">IR Pointer Test Pad</h2>
+          <div class="text-xs font-bold text-[#00a8e8] bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full">
+            <span id="irCoords">X: 50% | Y: 50%</span>
+          </div>
+        </div>
+
+        <div id="irPad" class="ir-pad relative w-full h-44 rounded-2xl border-2 border-[#b9d9ee] overflow-hidden shadow-inner">
+          <!-- Simulated Sensor Bar indicator at top -->
+          <div class="absolute top-2 left-1/2 -translate-x-1/2 flex items-center gap-10 opacity-70 pointer-events-none">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-400 shadow-[0_0_8px_#fb7185]"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-400 shadow-[0_0_8px_#fb7185]"></span>
+          </div>
+          <span class="absolute bottom-2 right-2.5 text-[10px] font-bold text-slate-400 pointer-events-none">
+            Move mouse / touch inside pad
+          </span>
+
+          <!-- Classic Wii-style Hand Cursor -->
+          <svg id="wiiCursor" class="wii-cursor" viewBox="0 0 36 36" style="left: 50%; top: 50%;">
+            <path d="M11 4c1.7 0 3 1.3 3 3v8.5h1.5V13c0-1.4 1.1-2.5 2.5-2.5s2.5 1.1 2.5 2.5v2.8h1.5v-1.8c0-1.4 1.1-2.5 2.5-2.5s2.5 1.1 2.5 2.5v3h1.2c1.4 0 2.5 1.1 2.5 2.5v4.2c0 5-3.8 8.8-8.8 8.8h-4.5c-3.5 0-6.2-1.8-7.8-4.7l-3.7-6.8c-.7-1.3-.2-2.9 1.1-3.6 1.2-.6 2.7-.2 3.5.9l1.4 2V7c0-1.7 1.3-3 3-3z" fill="#ffffff" stroke="#00a8e8" stroke-width="2.2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- Simulated Accelerometer / Tilt Bars -->
+        <div class="mt-4 space-y-2.5">
+          <div>
+            <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
+              <span>Tilt X (Roll)</span>
+              <span id="tiltXVal">0&deg;</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="tiltXBar" class="h-full bg-[#00a8e8] rounded-full transition-all duration-75" style="width: 50%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
+              <span>Tilt Y (Pitch)</span>
+              <span id="tiltYVal">0&deg;</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="tiltYBar" class="h-full bg-sky-400 rounded-full transition-all duration-75" style="width: 50%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Input Log -->
+      <div class="wii-card p-5 flex flex-col h-56">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="text-sm font-extrabold text-slate-600 uppercase tracking-wide">Live Input Log</h2>
+          <button id="clearLogBtn" class="text-[11px] font-bold text-[#00a8e8] hover:underline">Clear</button>
+        </div>
+        <div id="inputLog" class="log-scroll flex-1 overflow-y-auto space-y-1.5 pr-1 text-xs font-semibold">
+          <div class="text-slate-400 italic py-2 text-center">Press any Wiimote button, key, or gamepad control...</div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. State & Web Audio API (Wii-style subtle click bleeps)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+    const activeButtons = new Set();
+    let tiltX = 0;
+    let tiltY = 0;
+    let logCount = 0;
+
+    function playWiiBeep(buttonName, isRelease = false) {
+      if (!soundEnabled || isRelease) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        // Friendly pitch map inspired by Wii System Menu SFX
+        const freqMap = {
+          A: 880,
+          B: 620,
+          HOME: 1046,
+          POWER: 440,
+          PLUS: 740,
+          MINUS: 587,
+          '1': 659,
+          '2': 784,
+          UP: 523,
+          DOWN: 493,
+          LEFT: 554,
+          RIGHT: 587,
+          RUMBLE: 180
+        };
+
+        osc.type = buttonName === 'RUMBLE' ? 'sawtooth' : 'sine';
+        osc.frequency.setValueAtTime(freqMap[buttonName] || 660, audioCtx.currentTime);
+        if (buttonName === 'A') {
+          osc.frequency.exponentialRampToValueAtTime(1120, audioCtx.currentTime + 0.06);
+        }
+
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.09);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.095);
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    // Sound Toggle Button
+    const soundToggle = document.getElementById('soundToggle');
+    const soundIcon = document.getElementById('soundIcon');
+    const soundLabel = document.getElementById('soundLabel');
+
+    soundToggle.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+      soundLabel.textContent = soundEnabled ? 'Sound On' : 'Muted';
+    });
+
+    // =========================================================================
+    // 2. Logging & Button Highlight Helper
+    // =========================================================================
+    const inputLog = document.getElementById('inputLog');
+    const activeInputLabel = document.getElementById('activeInputLabel');
+
+    function addLogEntry(buttonName, source) {
+      if (logCount === 0) {
+        inputLog.innerHTML = '';
+      }
+      logCount++;
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+      const entry = document.createElement('div');
+      entry.className = 'flex items-center justify-between bg-white/90 border border-sky-100 rounded-xl px-3 py-1.5 shadow-sm';
+      entry.innerHTML = `
+        <span class="font-extrabold text-[#0086bc]">${buttonName}</span>
+        <span class="text-[10px] text-slate-400">${source} &bull; ${timeStr}</span>
+      `;
+      inputLog.prepend(entry);
+
+      if (inputLog.children.length > 25) {
+        inputLog.removeChild(inputLog.lastChild);
+      }
+    }
+
+    document.getElementById('clearLogBtn').addEventListener('click', () => {
+      logCount = 0;
+      inputLog.innerHTML = '<div class="text-slate-400 italic py-2 text-center">Log cleared. Press any button...</div>';
+    });
+
+    function getButtonElement(name) {
+      if (name === '1') return document.getElementById('btn-ONE');
+      if (name === '2') return document.getElementById('btn-TWO');
+      return document.getElementById(`btn-${name}`);
+    }
+
+    function setButtonState(name, isPressed, source = 'Click') {
+      const el = getButtonElement(name);
+      if (!el) return;
+
+      if (isPressed) {
+        if (!activeButtons.has(name)) {
+          activeButtons.add(name);
+          el.classList.add('active');
+          playWiiBeep(name, false);
+          addLogEntry(name, source);
+        }
+      } else {
+        activeButtons.delete(name);
+        el.classList.remove('active');
+      }
+
+      activeInputLabel.textContent = activeButtons.size > 0
+        ? Array.from(activeButtons).join(' + ')
+        : 'None';
+
+      // Adjust simulated tilt slightly on D-Pad presses
+      if (isPressed && ['UP', 'DOWN', 'LEFT', 'RIGHT'].includes(name)) {
+        if (name === 'LEFT') updateTilt(-35, tiltY);
+        if (name === 'RIGHT') updateTilt(35, tiltY);
+        if (name === 'UP') updateTilt(tiltX, -35);
+        if (name === 'DOWN') updateTilt(tiltX, 35);
+      } else if (!isPressed && ['LEFT', 'RIGHT'].includes(name)) {
+        updateTilt(0, tiltY);
+      } else if (!isPressed && ['UP', 'DOWN'].includes(name)) {
+        updateTilt(tiltX, 0);
+      }
+    }
+
+    // Bind direct mouse/touch interactions on all Wiimote buttons
+    document.querySelectorAll('.wm-btn').forEach((btn) => {
+      const name = btn.dataset.btn;
+      if (!name) return;
+
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        setButtonState(name, true, 'Mouse/Touch');
+      });
+
+      const release = () => setButtonState(name, false, 'Mouse/Touch');
+      btn.addEventListener('pointerup', release);
+      btn.addEventListener('pointerleave', release);
+      btn.addEventListener('pointercancel', release);
+    });
+
+    // =========================================================================
+    // 3. Keyboard Mapping
+    // =========================================================================
+    const keyMap = {
+      ArrowUp: 'UP',
+      ArrowDown: 'DOWN',
+      ArrowLeft: 'LEFT',
+      ArrowRight: 'RIGHT',
+      a: 'A',
+      A: 'A',
+      ' ': 'A',
+      Enter: 'A',
+      b: 'B',
+      B: 'B',
+      Shift: 'B',
+      '-': 'MINUS',
+      '_': 'MINUS',
+      '+': 'PLUS',
+      '=': 'PLUS',
+      h: 'HOME',
+      H: 'HOME',
+      '1': '1',
+      '2': '2',
+      p: 'POWER',
+      P: 'POWER'
+    };
+
+    window.addEventListener('keydown', (e) => {
+      const mapped = keyMap[e.key];
+      if (!mapped) return;
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) {
+        e.preventDefault();
+      }
+      setButtonState(mapped, true, 'Keyboard');
+    });
+
+    window.addEventListener('keyup', (e) => {
+      const mapped = keyMap[e.key];
+      if (!mapped) return;
+      setButtonState(mapped, false, 'Keyboard');
+    });
+
+    // =========================================================================
+    // 4. Player LED Selector & Rumble Test
+    // =========================================================================
+    const playerButtons = document.querySelectorAll('.player-select-btn');
+    const playerLabel = document.getElementById('playerLabel');
+    let currentPlayerLED = 1;
+    let isRumbling = false;
+
+    // WebHID Real Wiimote state
+    let realWiimote = null;
+    const prevWiimoteButtons = {};
+    const webhidConnectBtn = document.getElementById('webhidConnectBtn');
+    const webhidBtnText = document.getElementById('webhidBtnText');
+    const webhidBanner = document.getElementById('webhidBanner');
+    const webhidBannerIcon = document.getElementById('webhidBannerIcon');
+    const webhidBannerText = document.getElementById('webhidBannerText');
+
+    function showWebHIDBanner(message, icon = 'ℹ️', isError = false) {
+      webhidBannerIcon.textContent = icon;
+      webhidBannerText.textContent = message;
+      webhidBanner.classList.remove('hidden', 'border-sky-300', 'bg-sky-50/90', 'border-rose-300', 'bg-rose-50/90');
+      if (isError) {
+        webhidBanner.classList.add('border-rose-300', 'bg-rose-50/90');
+      } else {
+        webhidBanner.classList.add('border-sky-300', 'bg-sky-50/90');
+      }
+    }
+
+    document.getElementById('dismissBannerBtn').addEventListener('click', () => {
+      webhidBanner.classList.add('hidden');
+    });
+
+    // Helper to send LED state to real Wiimote (Output Report 0x11)
+    async function sendWiimoteLEDs(playerNum) {
+      if (!realWiimote || !realWiimote.opened) return;
+      try {
+        // Bit 4..7 correspond to LED 1..4; bit 0 preserves rumble state
+        const ledMask = (1 << (playerNum + 3)) | (isRumbling ? 0x01 : 0x00);
+        await realWiimote.sendReport(0x11, new Uint8Array([ledMask]));
+      } catch (err) {
+        console.warn('Failed to send LED report:', err);
+      }
+    }
+
+    // Helper to trigger hardware rumble on real Wiimote (Output Report 0x10)
+    async function sendWiimoteRumble(enable) {
+      if (!realWiimote || !realWiimote.opened) return;
+      try {
+        await realWiimote.sendReport(0x10, new Uint8Array([enable ? 0x01 : 0x00]));
+      } catch (err) {
+        console.warn('Failed to send rumble report:', err);
+      }
+    }
+
+    function setPlayerLED(num) {
+      currentPlayerLED = num;
+      playerLabel.textContent = `Player ${num}`;
+      for (let i = 1; i <= 4; i++) {
+        const led = document.getElementById(`led-${i}`);
+        if (led) {
+          led.classList.toggle('lit', i === num);
+        }
+      }
+      playerButtons.forEach((btn) => {
+        const isSelected = Number(btn.dataset.player) === num;
+        btn.classList.toggle('!bg-[#00a8e8]', isSelected);
+        btn.classList.toggle('!border-[#0090c8]', isSelected);
+        btn.classList.toggle('text-white', isSelected);
+        btn.classList.toggle('text-slate-600', !isSelected);
+      });
+      playWiiBeep('A');
+      sendWiimoteLEDs(num);
+    }
+
+    playerButtons.forEach((btn) => {
+      btn.addEventListener('click', () => setPlayerLED(Number(btn.dataset.player)));
+    });
+
+    // Rumble animation + real hardware rumble
+    const rumbleBtn = document.getElementById('rumbleBtn');
+    const wiimoteBody = document.getElementById('wiimoteBody');
+    let rumbleTimer = null;
+
+    rumbleBtn.addEventListener('click', () => {
+      isRumbling = true;
+      wiimoteBody.classList.add('rumbling');
+      playWiiBeep('RUMBLE');
+      addLogEntry('RUMBLE', realWiimote ? 'Real Wiimote' : 'Test');
+      sendWiimoteRumble(true);
+
+      clearTimeout(rumbleTimer);
+      rumbleTimer = setTimeout(() => {
+        isRumbling = false;
+        wiimoteBody.classList.remove('rumbling');
+        sendWiimoteRumble(false);
+      }, 650);
+    });
+
+    // =========================================================================
+    // 5. IR Pointer Pad & Tilt Simulation
+    // =========================================================================
+    const irPad = document.getElementById('irPad');
+    const wiiCursor = document.getElementById('wiiCursor');
+    const irCoords = document.getElementById('irCoords');
+    const tiltXVal = document.getElementById('tiltXVal');
+    const tiltYVal = document.getElementById('tiltYVal');
+    const tiltXBar = document.getElementById('tiltXBar');
+    const tiltYBar = document.getElementById('tiltYBar');
+
+    function updateTilt(xDeg, yDeg) {
+      tiltX = Math.max(-45, Math.min(45, Math.round(xDeg)));
+      tiltY = Math.max(-45, Math.min(45, Math.round(yDeg)));
+      tiltXVal.textContent = `${tiltX}°`;
+      tiltYVal.textContent = `${tiltY}°`;
+      tiltXBar.style.width = `${((tiltX + 45) / 90) * 100}%`;
+      tiltYBar.style.width = `${((tiltY + 45) / 90) * 100}%`;
+    }
+
+    function handleIRMove(clientX, clientY) {
+      const rect = irPad.getBoundingClientRect();
+      const relX = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      const relY = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+
+      wiiCursor.style.left = `${relX * 100}%`;
+      wiiCursor.style.top = `${relY * 100}%`;
+      irCoords.textContent = `X: ${Math.round(relX * 100)}% | Y: ${Math.round(relY * 100)}%`;
+
+      updateTilt((relX - 0.5) * 90, (relY - 0.5) * 90);
+    }
+
+    irPad.addEventListener('pointermove', (e) => {
+      handleIRMove(e.clientX, e.clientY);
+    });
+
+    irPad.addEventListener('pointerdown', (e) => {
+      handleIRMove(e.clientX, e.clientY);
+      setButtonState('A', true, 'IR Pad');
+      setTimeout(() => setButtonState('A', false, 'IR Pad'), 140);
+    });
+
+    // =========================================================================
+    // 6. Real Gamepad API Listener (Bluetooth Controllers / Wiimotes)
+    // =========================================================================
+    const gamepadBadge = document.getElementById('gamepadBadge');
+    const gamepadDot = document.getElementById('gamepadDot');
+    const gamepadText = document.getElementById('gamepadText');
+    const prevGamepadState = {};
+
+    function updateGamepadBadge(connected, name = '') {
+      if (connected) {
+        gamepadBadge.className = 'px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-2 bg-sky-50 text-[#0086bc] border border-sky-300 transition-all';
+        gamepadDot.className = 'w-2.5 h-2.5 rounded-full bg-[#00a8e8] animate-pulse';
+        gamepadText.textContent = name.length > 22 ? name.slice(0, 22) + '...' : name || 'Controller Connected';
+      } else {
+        gamepadBadge.className = 'px-3.5 py-2 rounded-full text-xs font-bold flex items-center gap-2 bg-slate-100 text-slate-500 border border-slate-200 transition-all';
+        gamepadDot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400';
+        gamepadText.textContent = 'No Controller';
+      }
+    }
+
+    // Parse real Wiimote Core Buttons + Accelerometer report (0x31)
+    function handleWiimoteInputReport(event) {
+      const { reportId, data } = event;
+      if (data.byteLength < 2) return;
+
+      // Byte 0 and Byte 1 contain the core button bitmasks for 0x30/0x31 reports
+      if (reportId === 0x30 || reportId === 0x31) {
+        const b0 = data.getUint8(0);
+        const b1 = data.getUint8(1);
+
+        const btnStates = {
+          LEFT: Boolean(b0 & 0x01),
+          RIGHT: Boolean(b0 & 0x02),
+          DOWN: Boolean(b0 & 0x04),
+          UP: Boolean(b0 & 0x08),
+          PLUS: Boolean(b0 & 0x10),
+          '2': Boolean(b1 & 0x01),
+          '1': Boolean(b1 & 0x02),
+          B: Boolean(b1 & 0x04),
+          A: Boolean(b1 & 0x08),
+          MINUS: Boolean(b1 & 0x10),
+          HOME: Boolean(b1 & 0x80)
+        };
+
+        Object.entries(btnStates).forEach(([wmName, pressed]) => {
+          if (prevWiimoteButtons[wmName] !== pressed) {
+            prevWiimoteButtons[wmName] = pressed;
+            setButtonState(wmName, pressed, 'Real Wiimote');
+          }
+        });
+      }
+
+      // Report 0x31 includes 3-axis accelerometer data in bytes 2, 3, 4
+      if (reportId === 0x31 && data.byteLength >= 5) {
+        const rawX = data.getUint8(2); // ~128 neutral
+        const rawY = data.getUint8(3); // ~128 neutral
+        // Convert accelerometer values roughly into -45..45 degrees for tilt display
+        const rollDeg = ((rawX - 128) / 28) * 45;
+        const pitchDeg = ((rawY - 128) / 28) * 45;
+        updateTilt(rollDeg, pitchDeg);
+
+        // Move the Wii cursor subtly with real Wiimote tilt
+        const cursorX = Math.max(5, Math.min(95, 50 + (rollDeg / 45) * 42));
+        const cursorY = Math.max(5, Math.min(95, 50 - (pitchDeg / 45) * 42));
+        wiiCursor.style.left = `${cursorX}%`;
+        wiiCursor.style.top = `${cursorY}%`;
+        irCoords.textContent = `X: ${Math.round(cursorX)}% | Y: ${Math.round(cursorY)}%`;
+      }
+    }
+
+    async function disconnectRealWiimote() {
+      if (!realWiimote) return;
+      try {
+        realWiimote.removeEventListener('inputreport', handleWiimoteInputReport);
+        if (realWiimote.opened) {
+          await realWiimote.close();
+        }
+      } catch (err) {
+        console.warn('Error closing Wiimote:', err);
+      }
+      realWiimote = null;
+      webhidBtnText.textContent = 'Connect Real Wiimote (WebHID)';
+      updateGamepadBadge(false);
+      addLogEntry('DISCONNECTED', 'Real Wiimote');
+    }
+
+    async function connectRealWiimote() {
+      if (!('hid' in navigator)) {
+        showWebHIDBanner(
+          'Your browser does not support WebHID. Please open this page in Google Chrome or Microsoft Edge to connect a real Wii Remote, or continue testing with mouse & keyboard.',
+          '⚠️',
+          true
+        );
+        return;
+      }
+
+      if (realWiimote) {
+        await disconnectRealWiimote();
+        return;
+      }
+
+      try {
+        // Request Nintendo Wii Remote (0x0306) or Wii Remote Plus (0x0330)
+        const devices = await navigator.hid.requestDevice({
+          filters: [
+            { vendorId: 0x057e, productId: 0x0306 },
+            { vendorId: 0x057e, productId: 0x0330 }
+          ]
+        });
+
+        if (!devices || devices.length === 0) {
+          return; // User cancelled picker
+        }
+
+        const device = devices[0];
+        if (!device.opened) {
+          await device.open();
+        }
+
+        realWiimote = device;
+        realWiimote.addEventListener('inputreport', handleWiimoteInputReport);
+
+        // Set report mode 0x31: Core Buttons + 3-Axis Accelerometer via Output Report 0x12
+        await realWiimote.sendReport(0x12, new Uint8Array([0x00, 0x31]));
+        // Sync current Player LED to the real Wiimote (Output Report 0x11)
+        await sendWiimoteLEDs(currentPlayerLED);
+
+        const label = device.productId === 0x0330 ? 'Wii Remote Plus' : 'Wii Remote';
+        updateGamepadBadge(true, label);
+        webhidBtnText.textContent = 'Disconnect Wiimote';
+        addLogEntry('CONNECTED', `WebHID (${label})`);
+        showWebHIDBanner(`Connected to ${label}! Press buttons, tilt it, toggle P1–P4 LEDs, or hit Rumble Test.`, '✅', false);
+      } catch (err) {
+        console.error('WebHID connection failed:', err);
+        showWebHIDBanner(
+          `Could not connect to Wii Remote: ${err.message || 'Permission denied or device busy'}. You can still test with mouse or keyboard.`,
+          '⚠️',
+          true
+        );
+      }
+    }
+
+    webhidConnectBtn.addEventListener('click', connectRealWiimote);
+
+    if ('hid' in navigator) {
+      navigator.hid.addEventListener('disconnect', (e) => {
+        if (realWiimote && e.device === realWiimote) {
+          disconnectRealWiimote();
+        }
+      });
+    } else {
+      webhidConnectBtn.title = 'WebHID requires Chrome or Edge';
+    }
+
+    window.addEventListener('gamepadconnected', (e) => {
+      updateGamepadBadge(true, e.gamepad.id);
+      addLogEntry('CONNECTED', e.gamepad.id);
+    });
+
+    window.addEventListener('gamepaddisconnected', () => {
+      updateGamepadBadge(false);
+    });
+
+    const gamepadButtonMap = {
+      0: 'A',
+      1: 'B',
+      2: '1',
+      3: '2',
+      8: 'MINUS',
+      9: 'PLUS',
+      12: 'UP',
+      13: 'DOWN',
+      14: 'LEFT',
+      15: 'RIGHT',
+      16: 'HOME'
+    };
+
+    function pollGamepads() {
+      const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+      const pad = Array.from(pads).find((p) => p && p.connected);
+
+      if (pad) {
+        Object.entries(gamepadButtonMap).forEach(([index, wmName]) => {
+          const btn = pad.buttons[Number(index)];
+          const pressed = Boolean(btn && (btn.pressed || btn.value > 0.5));
+          if (prevGamepadState[wmName] !== pressed) {
+            prevGamepadState[wmName] = pressed;
+            setButtonState(wmName, pressed, 'Gamepad');
+          }
+        });
+      }
+
+      requestAnimationFrame(pollGamepads);
+    }
+
+    requestAnimationFrame(pollGamepads);
+  </script>
+</body>
+</html>
