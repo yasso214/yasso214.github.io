@@ -158,3 +158,575 @@
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(0, 120, 180, 0.08);
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #0f172a;
+    }
+
+    /* Visual Wiimote */
+    .wiimote-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 6px 0;
+    }
+
+    .wiimote {
+      width: 156px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      border: 2px solid #cbd5e1;
+      border-radius: 26px 26px 22px 22px;
+      padding: 18px 16px 22px;
+      box-shadow: 0 14px 26px rgba(15, 23, 42, 0.14), inset 0 2px 4px #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+    }
+
+    .wm-btn {
+      background: #e2e8f0;
+      border: 1.5px solid #cbd5e1;
+      color: #475569;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.08s ease, box-shadow 0.08s ease, color 0.08s ease, transform 0.08s ease;
+      user-select: none;
+    }
+
+    .wm-btn.active {
+      background: var(--wii-blue);
+      border-color: var(--wii-blue-dark);
+      color: #ffffff;
+      box-shadow: 0 0 14px var(--wii-glow);
+      transform: scale(0.95);
+    }
+
+    .wm-top-row {
+      width: 100%;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .btn-power {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 0.65rem;
+      color: #dc2626;
+    }
+
+    /* D-Pad */
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 28px);
+      grid-template-rows: repeat(3, 28px);
+      gap: 2px;
+    }
+
+    .dpad .wm-btn {
+      border-radius: 6px;
+      font-size: 0.7rem;
+    }
+
+    .dpad-up { grid-column: 2; grid-row: 1; }
+    .dpad-left { grid-column: 1; grid-row: 2; }
+    .dpad-center {
+      grid-column: 2;
+      grid-row: 2;
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    .dpad-right { grid-column: 3; grid-row: 2; }
+    .dpad-down { grid-column: 2; grid-row: 3; }
+
+    .btn-a {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      background: #f8fafc;
+    }
+
+    .btn-b-indicator {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-b {
+      width: 72px;
+      height: 24px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+    }
+
+    .mid-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 4px;
+    }
+
+    .btn-small {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 0.8rem;
+    }
+
+    .btn-home {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      color: var(--wii-blue-dark);
+    }
+
+    .speaker {
+      display: grid;
+      grid-template-columns: repeat(3, 6px);
+      gap: 5px;
+      padding: 4px 0;
+    }
+
+    .speaker span {
+      width: 6px;
+      height: 6px;
+      background: #94a3b8;
+      border-radius: 50%;
+    }
+
+    .num-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 0.85rem;
+    }
+
+    .leds {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .led {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: #cbd5e1;
+      border: 1px solid #94a3b8;
+      cursor: pointer;
+      transition: background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .led.on {
+      background: var(--wii-blue);
+      border-color: var(--wii-blue-dark);
+      box-shadow: 0 0 10px var(--wii-glow);
+    }
+
+    .wm-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #64748b;
+    }
+
+    /* Right column */
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .led-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .led-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .led-btn.on {
+      background: var(--wii-blue);
+      color: #ffffff;
+      border-color: var(--wii-blue-dark);
+    }
+
+    /* Accelerometer bars */
+    .axis-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .axis-item {
+      display: grid;
+      grid-template-columns: 32px 1fr 48px;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .bar-bg {
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, #38bdf8, var(--wii-blue-dark));
+      border-radius: 999px;
+      transition: width 0.06s linear;
+    }
+
+    .val {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+
+    /* Log */
+    .log-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      height: 150px;
+      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #334155;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="image_27b867.png" alt="Wii Icon" />
+        <div>
+          <h1>Wiimote Tester</h1>
+          <p>Real Wii Remote hardware test via WebHID</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-secondary">← Back Home</a>
+        <button id="connectBtn" class="btn btn-primary">Connect Real Wiimote</button>
+        <button id="disconnectBtn" class="btn btn-danger" style="display:none;">Disconnect</button>
+      </div>
+    </header>
+
+    <div id="statusBanner" class="banner"></div>
+
+    <div class="grid">
+      <!-- Visual Wiimote -->
+      <section class="card">
+        <h2>Live Controller</h2>
+        <div class="wiimote-wrap">
+          <div class="wiimote">
+            <div class="wm-top-row">
+              <div class="wm-btn btn-power" data-btn="POWER" title="Power">⏻</div>
+            </div>
+
+            <div class="dpad">
+              <div class="wm-btn dpad-up" data-btn="UP">▲</div>
+              <div class="wm-btn dpad-left" data-btn="LEFT">◀</div>
+              <div class="dpad-center"></div>
+              <div class="wm-btn dpad-right" data-btn="RIGHT">▶</div>
+              <div class="wm-btn dpad-down" data-btn="DOWN">▼</div>
+            </div>
+
+            <div class="wm-btn btn-a" data-btn="A">A</div>
+
+            <div class="btn-b-indicator">
+              <div class="wm-btn btn-b" data-btn="B">B (Trigger)</div>
+            </div>
+
+            <div class="mid-row">
+              <div class="wm-btn btn-small" data-btn="MINUS">−</div>
+              <div class="wm-btn btn-home" data-btn="HOME">⌂</div>
+              <div class="wm-btn btn-small" data-btn="PLUS">+</div>
+            </div>
+
+            <div class="speaker" aria-hidden="true">
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+            </div>
+
+            <div class="num-btns">
+              <div class="wm-btn btn-num" data-btn="ONE">1</div>
+              <div class="wm-btn btn-num" data-btn="TWO">2</div>
+            </div>
+
+            <div class="leds">
+              <div class="led on" id="led0" title="Player 1 LED"></div>
+              <div class="led" id="led1" title="Player 2 LED"></div>
+              <div class="led" id="led2" title="Player 3 LED"></div>
+              <div class="led" id="led3" title="Player 4 LED"></div>
+            </div>
+
+            <div class="wm-label">Wii</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hardware Controls & Telemetry -->
+      <div class="stack">
+        <section class="card">
+          <h2>Hardware LEDs &amp; Rumble</h2>
+          <div class="controls-row">
+            <div class="led-controls">
+              <button class="led-btn on" data-led="0">P1</button>
+              <button class="led-btn" data-led="1">P2</button>
+              <button class="led-btn" data-led="2">P3</button>
+              <button class="led-btn" data-led="3">P4</button>
+            </div>
+            <button id="rumbleBtn" class="btn btn-secondary">Rumble Test</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>3-Axis Accelerometer</h2>
+          <div class="axis-list">
+            <div class="axis-item">
+              <span>X</span>
+              <div class="bar-bg"><div class="bar-fill" id="barX"></div></div>
+              <span class="val" id="valX">128</span>
+            </div>
+            <div class="axis-item">
+              <span>Y</span>
+              <div class="bar-bg"><div class="bar-fill" id="barY"></div></div>
+              <span class="val" id="valY">128</span>
+            </div>
+            <div class="axis-item">
+              <span>Z</span>
+              <div class="bar-bg"><div class="bar-fill" id="barZ"></div></div>
+              <span class="val" id="valZ">128</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Input Log</h2>
+          <div class="log-box" id="logBox">
+            <div>Waiting for a real Wiimote connection...</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const connectBtn = document.getElementById('connectBtn');
+    const disconnectBtn = document.getElementById('disconnectBtn');
+    const statusBanner = document.getElementById('statusBanner');
+    const rumbleBtn = document.getElementById('rumbleBtn');
+    const logBox = document.getElementById('logBox');
+
+    const btnEls = {};
+    document.querySelectorAll('[data-btn]').forEach(el => {
+      btnEls[el.dataset.btn] = el;
+    });
+
+    let device = null;
+    let ledMask = 0x10; // P1 on by default
+    let rumbleOn = false;
+    let prevButtons = {};
+
+    function showBanner(msg, type = 'warn') {
+      statusBanner.textContent = msg;
+      statusBanner.className = 'banner show' + (type === 'connected' ? ' connected' : '');
+    }
+
+    function log(msg) {
+      const line = document.createElement('div');
+      const time = new Date().toLocaleTimeString();
+      line.textContent = `[${time}] ${msg}`;
+      logBox.prepend(line);
+      while (logBox.children.length > 40) {
+        logBox.removeChild(logBox.lastChild);
+      }
+    }
+
+    if (!('hid' in navigator)) {
+      showBanner('WebHID is not supported in this browser. Open this page in desktop Chrome or Edge to connect a real Wii Remote.');
+      connectBtn.disabled = true;
+    }
+
+    function updateLedUI() {
+      for (let i = 0; i < 4; i++) {
+        const isOn = Boolean(ledMask & (0x10 << i));
+        document.getElementById(`led${i}`).classList.toggle('on', isOn);
+        document.querySelector(`.led-btn[data-led="${i}"]`).classList.toggle('on', isOn);
+      }
+    }
+
+    async function sendLedReport() {
+      if (!device || !device.opened) return;
+      const rumbleBit = rumbleOn ? 0x01 : 0x00;
+      await device.sendReport(0x11, new Uint8Array([ledMask | rumbleBit]));
+    }
+
+    async function setReportMode0x31() {
+      if (!device || !device.opened) return;
+      // Continuous reporting off, mode 0x31 (Core Buttons + Accelerometer)
+      await device.sendReport(0x12, new Uint8Array([0x00, 0x31]));
+    }
+
+    function setButtonState(name, pressed) {
+      const el = btnEls[name];
+      if (el) el.classList.toggle('active', pressed);
+      if (pressed && !prevButtons[name]) {
+        log(`Pressed: ${name}`);
+      } else if (!pressed && prevButtons[name]) {
+        log(`Released: ${name}`);
+      }
+      prevButtons[name] = pressed;
+    }
+
+    function handleInputReport(event) {
+      const { reportId, data } = event;
+      if (data.byteLength < 2) return;
+
+      const b0 = data.getUint8(0);
+      const b1 = data.getUint8(1);
+
+      // Byte 0 bitmask
+      setButtonState('LEFT',  Boolean(b0 & 0x01));
+      setButtonState('RIGHT', Boolean(b0 & 0x02));
+      setButtonState('DOWN',  Boolean(b0 & 0x04));
+      setButtonState('UP',    Boolean(b0 & 0x08));
+      setButtonState('PLUS',  Boolean(b0 & 0x10));
+
+      // Byte 1 bitmask
+      setButtonState('TWO',   Boolean(b1 & 0x01));
+      setButtonState('ONE',   Boolean(b1 & 0x02));
+      setButtonState('B',     Boolean(b1 & 0x04));
+      setButtonState('A',     Boolean(b1 & 0x08));
+      setButtonState('MINUS', Boolean(b1 & 0x10));
+      setButtonState('HOME',  Boolean(b1 & 0x80));
+
+      // Accelerometer (report 0x31 includes 3 bytes at index 2, 3, 4)
+      if ((reportId === 0x31 || reportId === 0x33 || reportId === 0x35) && data.byteLength >= 5) {
+        const ax = data.getUint8(2);
+        const ay = data.getUint8(3);
+        const az = data.getUint8(4);
+
+        document.getElementById('valX').textContent = ax;
+        document.getElementById('valY').textContent = ay;
+        document.getElementById('valZ').textContent = az;
+
+        document.getElementById('barX').style.width = `${(ax / 255) * 100}%`;
+        document.getElementById('barY').style.width = `${(ay / 255) * 100}%`;
+        document.getElementById('barZ').style.width = `${(az / 255) * 100}%`;
+      }
+    }
+
+    connectBtn.addEventListener('click', async () => {
+      try {
+        const devices = await navigator.hid.requestDevice({
+          filters: [
+            { vendorId: 0x057e, productId: 0x0306 }, // Standard Wiimote
+            { vendorId: 0x057e, productId: 0x0330 }  // Wiimote Plus
+          ]
+        });
+        if (!devices.length) return;
+
+        device = devices[0];
+        if (!device.opened) await device.open();
+
+        device.addEventListener('inputreport', handleInputReport);
+        await setReportMode0x31();
+        await sendLedReport();
+
+        showBanner(`Connected to ${device.productName || 'Nintendo Wii Remote'}! Press any button or tilt the controller.`, 'connected');
+        connectBtn.style.display = 'none';
+        disconnectBtn.style.display = 'inline-flex';
+        log(`Connected: ${device.productName || 'Wii Remote'}`);
+      } catch (err) {
+        log(`Connection error: ${err.message}`);
+        showBanner(`Could not connect: ${err.message}`);
+      }
+    });
+
+    disconnectBtn.addEventListener('click', async () => {
+      if (device) {
+        device.removeEventListener('inputreport', handleInputReport);
+        if (device.opened) await device.close();
+        device = null;
+      }
+      prevButtons = {};
+      Object.values(btnEls).forEach(el => el.classList.remove('active'));
+      connectBtn.style.display = 'inline-flex';
+      disconnectBtn.style.display = 'none';
+      showBanner('Wiimote disconnected.');
+      log('Disconnected.');
+    });
+
+    document.querySelectorAll('.led-btn, .led').forEach((el, idx) => {
+      el.addEventListener('click', async () => {
+        const bitIndex = el.dataset.led !== undefined ? Number(el.dataset.led) : Number(el.id.replace('led', ''));
+        ledMask ^= (0x10 << bitIndex);
+        updateLedUI();
+        await sendLedReport();
+      });
+    });
+
+    rumbleBtn.addEventListener('click', async () => {
+      if (!device || !device.opened) {
+        log('Connect a real Wiimote first to test rumble.');
+        return;
+      }
+      rumbleOn = true;
+      await device.sendReport(0x10, new Uint8Array([0x01]));
+      log('Rumble ON');
+      setTimeout(async () => {
+        rumbleOn = false;
+        if (device && device.opened) {
+          await device.sendReport(0x10, new Uint8Array([0x00]));
+        }
+        log('Rumble OFF');
+      }, 350);
+    });
+  </script>
+</body>
+</html>
