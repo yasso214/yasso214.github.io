@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yasso's Wii</title>
+  <link rel="icon" type="image/png" href="image_27b867.png">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: #ffffff;
+      font-family: Arial, sans-serif;
+    }
+
+    h1 {
+      margin-bottom: 16px;
+      font-size: 2rem;
+      color: #333333;
+    }
+
+    img {
+      max-width: 90%;
+      max-height: 60vh;
+      height: auto;
+    }
+
+    .wii-btn {
+      margin-top: 24px;
+      padding: 12px 32px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #333333;
+      text-decoration: none;
+      background: linear-gradient(to bottom, #ffffff 0%, #e6f3fb 50%, #cde8f7 100%);
+      border: 2px solid #00a8e8;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(0, 168, 232, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .wii-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(0, 168, 232, 0.4);
+    }
+
+    .wii-btn:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <h1>this is yasso's wii</h1>
+  <img src="https://i.pinimg.com/originals/d8/f8/56/d8f85644990a594d38573068900d02b0.gif" alt="3D Nintendo Wii with Wii Remote and Nunchuk">
+  
+  <!-- Change "tester.html" to the exact filename of your Wiimote tester -->
+  <a href="tester.html" class="wii-btn">Open Wiimote Tester</a>
+</body>
+</html>
